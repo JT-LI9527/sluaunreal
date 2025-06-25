@@ -190,7 +190,7 @@ namespace NS_SLUA {
 #if LUA_VERSION_RELEASE_NUM >= 50406
         auto func = s2v(ci->func.p);
 #else
-        auto func = s2v(ci->func.p);
+        auto func = s2v(ci->func);
 #endif
         if (ttislcf(func)) 
         {   
