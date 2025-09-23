@@ -60,15 +60,18 @@ namespace NS_SLUA {
     #include "LuaWrapper4.18.inc"
 #elif ((ENGINE_MINOR_VERSION>=25) && (ENGINE_MAJOR_VERSION==4))
     #include "LuaWrapper4.25.inc"
-#elif ((ENGINE_MINOR_VERSION==1) && (ENGINE_MAJOR_VERSION==5))
+#elif ((ENGINE_MAJOR_VERSION==5) && (ENGINE_MINOR_VERSION==1))
     #include "LuaWrapper5.1.inc"
-#elif ((ENGINE_MINOR_VERSION==2) && (ENGINE_MAJOR_VERSION==5))
+#elif ((ENGINE_MAJOR_VERSION==5) && (ENGINE_MINOR_VERSION==2))
     #include "LuaWrapper5.2.inc"
-#elif ((ENGINE_MINOR_VERSION==3) && (ENGINE_MAJOR_VERSION==5))
+#elif ((ENGINE_MAJOR_VERSION==5) && (ENGINE_MINOR_VERSION==3))
     #include "LuaWrapper5.3.inc"
-#elif ((ENGINE_MINOR_VERSION==4) && (ENGINE_MAJOR_VERSION==5))
+#elif ((ENGINE_MAJOR_VERSION==5) && (ENGINE_MINOR_VERSION==4))
     #include "LuaWrapper5.4.inc"
-#elif ((ENGINE_MINOR_VERSION==5) && (ENGINE_MAJOR_VERSION==5))
+#elif ((ENGINE_MAJOR_VERSION==5) && (ENGINE_MINOR_VERSION==5))
+    #include "LuaWrapper5.5.inc"
+#elif ((ENGINE_MAJOR_VERSION==5) && (ENGINE_MINOR_VERSION==6))
+    // Use 5.5 implementation as fallback for UE 5.6
     #include "LuaWrapper5.5.inc"
 #endif
 
@@ -130,7 +133,7 @@ namespace NS_SLUA {
             auto argc = lua_gettop(L);
             if (argc == 1) {
                 CheckSelf(FSoftObjectPtr);
-                auto ret = __newFSoftObjectPath();
+                auto ret = new FSoftObjectPath();
                 *ret = self->ToSoftObjectPath();
                 LuaObject::push<FSoftObjectPath>(L, "FSoftObjectPath", ret, UD_AUTOGC | UD_VALUETYPE);
                 return 1;

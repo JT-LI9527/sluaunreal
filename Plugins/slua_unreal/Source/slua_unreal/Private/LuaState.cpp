@@ -202,7 +202,7 @@ namespace NS_SLUA {
                 }
             }
 
-#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION>0
+#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION>0
             static UPackage* AnyPackage = (UPackage*)-1;
 #else
             static UPackage* AnyPackage = ANY_PACKAGE;

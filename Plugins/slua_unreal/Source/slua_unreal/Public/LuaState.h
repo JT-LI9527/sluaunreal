@@ -88,7 +88,7 @@ namespace NS_SLUA {
         int stackLayer;
     };
 
-#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION >= 4
+#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION >= 4
     typedef TMap<TObjectPtr<UObject>, GenericUserData*> UObjectRefMap;
 #else
     typedef TMap<UObject*, GenericUserData*> UObjectRefMap;
@@ -363,7 +363,7 @@ namespace NS_SLUA {
 
         TMap<lua_State*, int> threadToRef;                                // coroutine -> ref
         TMap<int, lua_State*> refToThread;                                // coroutine -> ref
-#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION >= 4
+#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION >= 4
         TObjectPtr<ULatentDelegate> latentDelegate;
 #else
         ULatentDelegate* latentDelegate;

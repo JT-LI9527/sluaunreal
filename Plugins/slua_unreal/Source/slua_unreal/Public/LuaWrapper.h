@@ -22,19 +22,21 @@ namespace NS_SLUA {
     #include "LuaWrapper4.18Head.inc"
 #elif ((ENGINE_MINOR_VERSION>=25) && (ENGINE_MAJOR_VERSION==4))
     #include "LuaWrapper4.25Head.inc"
-#elif ((ENGINE_MINOR_VERSION==1) && (ENGINE_MAJOR_VERSION==5))
+#elif ((ENGINE_MINOR_VERSION==1) && (ENGINE_MAJOR_VERSION==6))
     #include "LuaWrapper5.1Head.inc"
     DefTypeName(VectorRegister4d);
-#elif ((ENGINE_MINOR_VERSION==2) && (ENGINE_MAJOR_VERSION==5))
+#elif ((ENGINE_MINOR_VERSION==2) && (ENGINE_MAJOR_VERSION==6))
     #include "LuaWrapper5.2Head.inc"
     DefTypeName(VectorRegister4d);
-#elif ((ENGINE_MINOR_VERSION>=3) && (ENGINE_MAJOR_VERSION==5))
+#elif ((ENGINE_MINOR_VERSION>=3) && (ENGINE_MAJOR_VERSION==6))
     using FVector2 = UE::Math::TVector2<FVector::FReal>;
 #if (ENGINE_MINOR_VERSION==3)
     #include "LuaWrapper5.3Head.inc"
 #elif (ENGINE_MINOR_VERSION==4)
     #include "LuaWrapper5.4Head.inc"
 #elif (ENGINE_MINOR_VERSION==5)
+    #include "LuaWrapper5.5Head.inc"
+#elif (ENGINE_MINOR_VERSION==6)
     #include "LuaWrapper5.5Head.inc"
 #endif
 #endif

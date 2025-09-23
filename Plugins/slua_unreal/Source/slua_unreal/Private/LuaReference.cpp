@@ -130,7 +130,7 @@ namespace NS_SLUA {
                 UObject* obj = p->GetObjectPropertyValue(base);
                 if (obj && obj->IsValidLowLevel())
                 {
-#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION >= 4
+#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION >= 4
                     TObjectPtr<UObject> newobj = obj;
 #else
                     auto newobj = obj;

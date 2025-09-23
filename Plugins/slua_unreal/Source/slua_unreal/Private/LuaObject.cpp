@@ -1918,10 +1918,8 @@ namespace NS_SLUA {
         if (type == LUA_TSTRING && LuaObject::isBinStringProperty(p->Inner)) {
             size_t len;
             uint8* content = (uint8*)lua_tolstring(L, i, &len);
-#if ENGINE_MAJOR_VERSION==5
+#if ENGINE_MAJOR_VERSION==6
             scriptArray->Add((int32)len, 1, getPropertyAlignment(p->Inner));
-#else
-            scriptArray->Add((int32)len, 1);
 #endif
             uint8* dest = (uint8*)scriptArray->GetData();
             FMemory::Memcpy(dest, content, len);
@@ -2359,7 +2357,7 @@ namespace NS_SLUA {
         return nullptr;
     }
 
-#if ENGINE_MAJOR_VERSION==5
+#if ENGINE_MAJOR_VERSION==6
     int pushUObjectPtrProperty(lua_State* L,FProperty* prop,uint8* parms,int i,NewObjectRecorder* objRecorder) {
 #if ENGINE_MINOR_VERSION >= 4
         auto p = CastField<FObjectProperty>(prop);
@@ -2865,7 +2863,7 @@ namespace NS_SLUA {
             UEnum* e = nullptr;
             if (t == LUA_TSTRING) { // SLUA_CPPINST is saved as PathName
                 FString path(UTF8_TO_TCHAR(lua_tostring(L, -1)));
-#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION>0
+#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION>0
                 static UPackage* AnyPackage = (UPackage*)-1;
 #else
                 static UPackage* AnyPackage = ANY_PACKAGE;
@@ -3115,7 +3113,7 @@ namespace NS_SLUA {
         regPusher(FMulticastInlineDelegateProperty::StaticClass(),pushUMulticastInlineDelegateProperty);
         regPusher(FMulticastSparseDelegateProperty::StaticClass(), pushUMulticastSparseDelegateProperty);
 #endif
-#if ENGINE_MAJOR_VERSION==5
+#if ENGINE_MAJOR_VERSION==6
 #if ENGINE_MINOR_VERSION >= 4
         regPusher(FObjectProperty::StaticClass(),pushUObjectPtrProperty);
 #else

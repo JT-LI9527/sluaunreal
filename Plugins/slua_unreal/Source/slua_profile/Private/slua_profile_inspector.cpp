@@ -661,7 +661,7 @@ TSharedRef<class SDockTab>  SProfilerInspector::GetSDockTab()
             SNew(SBorder)
             .HAlign(HAlign_Fill)
             .VAlign(VAlign_Fill)
-#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION>0
+#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION>0
             .BorderImage(FAppStyle::GetBrush("ToolPanel.GroupBorder"))
 #else
             .BorderImage(FEditorStyle::GetBrush("ToolPanel.GroupBorder"))
@@ -674,7 +674,7 @@ TSharedRef<class SDockTab>  SProfilerInspector::GetSDockTab()
                 .Padding(0, 3.0f)
                 [
                     SAssignNew(cpuTabWidget, SProfilerTabWidget)
-#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION>0
+#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION>0
                     .TabIcon(FAppStyle::GetBrush("ProfilerCommand.StatsProfiler"))
 #else
                     .TabIcon(FEditorStyle::GetBrush("ProfilerCommand.StatsProfiler"))
@@ -692,7 +692,7 @@ TSharedRef<class SDockTab>  SProfilerInspector::GetSDockTab()
                 .Padding(0, 3.0f)
                 [
                     SAssignNew(memTabWidget, SProfilerTabWidget)
-#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION>0
+#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION>0
                     .TabIcon(FAppStyle::GetBrush("ProfilerCommand.MemoryProfiler"))
 #else
                     .TabIcon(FEditorStyle::GetBrush("ProfilerCommand.MemoryProfiler"))
@@ -906,7 +906,7 @@ TSharedRef<class SDockTab>  SProfilerInspector::GetSDockTab()
                         .MaxHeight(1.0f)
                         [
                             SNew(SBorder)
-#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION>0
+#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION>0
                             .BorderImage(FAppStyle::GetBrush("ProgressBar.ThinBackground"))
 #else
                             .BorderImage(FEditorStyle::GetBrush("ProgressBar.ThinBackground"))
@@ -1631,7 +1631,7 @@ void SProfilerWidget::DrawStdLine(const FGeometry& AllottedGeometry, FSlateWindo
     FSlateDrawElement::MakeText(
                     OutDrawElements,
                     LayerId,
-#if (ENGINE_MINOR_VERSION>=2) && (ENGINE_MAJOR_VERSION==5)
+#if (ENGINE_MINOR_VERSION>=2) && (ENGINE_MAJOR_VERSION==6)
                     AllottedGeometry.ToPaintGeometry(AllottedGeometry.Size, FSlateLayoutTransform(1.0f, TransformPoint(1.0f, FVector2D(0, positionY - 10)))),
 #else
                     AllottedGeometry.ToPaintGeometry(FVector2D(0, positionY - 10), AllottedGeometry.Size),
@@ -1737,7 +1737,7 @@ int32 SProfilerWidget::OnPaint(const FPaintArgs& Args, const FGeometry& Allotted
         FSlateDrawElement::MakeText(
                                     OutDrawElements,
                                     LayerId,
-#if (ENGINE_MINOR_VERSION>=2) && (ENGINE_MAJOR_VERSION==5)
+#if (ENGINE_MINOR_VERSION>=2) && (ENGINE_MAJOR_VERSION==6)
                                     AllottedGeometry.ToPaintGeometry(AllottedGeometry.Size, FSlateLayoutTransform(1.0f, TransformPoint(1.0f, FVector2D(0, 95.0f)))),
 #else 
                                     AllottedGeometry.ToPaintGeometry(FVector2D(0, 95.0f), AllottedGeometry.Size),
@@ -1751,7 +1751,7 @@ int32 SProfilerWidget::OnPaint(const FPaintArgs& Args, const FGeometry& Allotted
         FSlateDrawElement::MakeText(
                                     OutDrawElements,
                                     LayerId,
-#if (ENGINE_MINOR_VERSION>=2) && (ENGINE_MAJOR_VERSION==5)
+#if (ENGINE_MINOR_VERSION>=2) && (ENGINE_MAJOR_VERSION==6)
                                     AllottedGeometry.ToPaintGeometry(AllottedGeometry.Size, FSlateLayoutTransform(1.0f, TransformPoint(1.0f, FVector2D(0, 0)))),
 #else 
                                     AllottedGeometry.ToPaintGeometry(FVector2D(0, 0), AllottedGeometry.Size),
@@ -1788,7 +1788,7 @@ int32 SProfilerWidget::OnPaint(const FPaintArgs& Args, const FGeometry& Allotted
             FSlateDrawElement::MakeBox(
                                        OutDrawElements,
                                        LayerId,
-#if (ENGINE_MINOR_VERSION>=2) && (ENGINE_MAJOR_VERSION==5)
+#if (ENGINE_MINOR_VERSION>=2) && (ENGINE_MAJOR_VERSION==6)
                                         AllottedGeometry.ToPaintGeometry(FVector2D(length, cMaxViewHeight), FSlateLayoutTransform(1.0f, TransformPoint(1.0f, boxBeginPoint))),
 #else 
                                         AllottedGeometry.ToPaintGeometry(boxBeginPoint, FVector2D(length, cMaxViewHeight)),
@@ -1861,7 +1861,7 @@ void SProfilerTabWidget::Construct(const FArguments& InArgs)
             SNew(SBorder)
             .HAlign(HAlign_Fill)
             .VAlign(VAlign_Fill)
-#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION>0
+#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION>0
             .BorderImage(FAppStyle::GetBrush("ToolPanel.DarkGroupBorder"))
 #else
             .BorderImage(FEditorStyle::GetBrush("ToolPanel.DarkGroupBorder"))

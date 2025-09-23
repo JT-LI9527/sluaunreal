@@ -43,7 +43,7 @@ public:
 private:
     // fields
     FTickerDelegate TickDelegate;
-#if ENGINE_MAJOR_VERSION==5
+#if ENGINE_MAJOR_VERSION==6
     FTSTicker::FDelegateHandle TickDelegateHandle;
 #else
     FDelegateHandle TickDelegateHandle;

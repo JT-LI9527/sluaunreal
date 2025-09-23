@@ -514,7 +514,7 @@ bool FLuaNetSerialization::Write(FNetDeltaSerializeInfo& deltaParms, NS_SLUA::FL
         return false;
     }
 
-#if ENGINE_MAJOR_VERSION==5
+#if ENGINE_MAJOR_VERSION==6
     #pragma warning(push)
     #pragma warning(disable : 4996)
 #endif
@@ -721,7 +721,7 @@ bool FLuaNetSerialization::Write(FNetDeltaSerializeInfo& deltaParms, NS_SLUA::FL
         return false;
     }
 
-#if ENGINE_MAJOR_VERSION==5
+#if ENGINE_MAJOR_VERSION==6
     #pragma warning(pop)
 #endif
 }
@@ -930,7 +930,7 @@ void FLuaNetSerialization::BuildSharedSerialization(UPackageMap* map, NS_SLUA::C
 
     for (LuaBitArray::FIterator It(changes); It; ++It)
     {
-#if ENGINE_MAJOR_VERSION==5
+#if ENGINE_MAJOR_VERSION==6
         #pragma warning(push)
         #pragma warning(disable : 4996)
 #endif
@@ -1005,7 +1005,7 @@ void FLuaNetSerialization::BuildSharedSerialization(UPackageMap* map, NS_SLUA::C
             serializedProperties->WriteAlign();
         }
 #endif
-#if ENGINE_MAJOR_VERSION==5
+#if ENGINE_MAJOR_VERSION==6
         #pragma warning(pop)
 #endif
     }

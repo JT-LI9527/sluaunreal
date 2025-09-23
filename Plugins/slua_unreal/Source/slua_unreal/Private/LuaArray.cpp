@@ -146,10 +146,8 @@ namespace NS_SLUA {
                 inner->DestroyValue(Dest);
             }
         }
-#if ENGINE_MAJOR_VERSION==5
+#if ENGINE_MAJOR_VERSION==6
         array->Empty(0, propertySize, getPropertyAlignment(inner));
-#else
-        array->Empty(0, propertySize);
 #endif
     }
 
@@ -159,7 +157,7 @@ namespace NS_SLUA {
 #if (ENGINE_MINOR_VERSION<25) && (ENGINE_MAJOR_VERSION==4)
             Collector.AddReferencedObject(inner);
 #else
-#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION >= 4
+#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION >= 4
             TObjectPtr<UObject> ownerObject = inner->GetOwnerUObject();
 #else
             auto ownerObject = inner->GetOwnerUObject();
@@ -198,10 +196,9 @@ namespace NS_SLUA {
     }
 
     uint8* LuaArray::add() {
-#if ENGINE_MAJOR_VERSION==5
-        const int index = array->Add(1, getPropertySize(inner), getPropertyAlignment(inner));
-#else
-        const int index = array->Add(1, getPropertySize(inner));
+        int index = 0;
+#if ENGINE_MAJOR_VERSION==6
+        index = array->Add(1, getPropertySize(inner), getPropertyAlignment(inner));
 #endif
         
         constructItems(index, 1);
@@ -209,10 +206,8 @@ namespace NS_SLUA {
     }
 
     uint8* LuaArray::insert(int index) {
-#if ENGINE_MAJOR_VERSION==5
+#if ENGINE_MAJOR_VERSION==6
         array->Insert(index, 1, getPropertySize(inner), getPropertyAlignment(inner));
-#else
-        array->Insert(index, 1, getPropertySize(inner));
 #endif
         
         constructItems(index, 1);
@@ -221,10 +216,8 @@ namespace NS_SLUA {
 
     void LuaArray::remove(int index) {
         destructItems(index, 1);
-#if ENGINE_MAJOR_VERSION==5
+#if ENGINE_MAJOR_VERSION==6
         array->Remove(index, 1, getPropertySize(inner), getPropertyAlignment(inner));
-#else
-        array->Remove(index, 1, getPropertySize(inner));
 #endif  
     }
 
