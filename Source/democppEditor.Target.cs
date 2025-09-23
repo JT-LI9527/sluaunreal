@@ -9,8 +9,9 @@ public class democppEditorTarget : TargetRules
 	{
 		Type = TargetType.Editor;
 #if UE_5_4_OR_LATER
-		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
-		WindowsPlatform.bStrictConformanceMode = true;
+        DefaultBuildSettings = BuildSettingsVersion.V5;
+        IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_6;
+        WindowsPlatform.bStrictConformanceMode = true;
 #endif
 
 #if UE_5_5_OR_LATER

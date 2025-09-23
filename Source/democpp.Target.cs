@@ -9,8 +9,9 @@ public class democppTarget : TargetRules
 	{
 		Type = TargetType.Game;
 #if UE_5_4_OR_LATER
-		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
-		WindowsPlatform.bStrictConformanceMode = true;
+        DefaultBuildSettings = BuildSettingsVersion.V5;
+        IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_6;
+        WindowsPlatform.bStrictConformanceMode = true;
 #endif
 
 		bUsePCHFiles = false;
