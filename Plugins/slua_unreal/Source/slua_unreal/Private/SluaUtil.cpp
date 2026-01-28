@@ -17,6 +17,7 @@
 #include "LuaVar.h"
 #include "LuaDelegate.h"
 #include "UObject/Package.h"
+#include "UObject/UObjectGlobals.h"
 #include <chrono>
 
 namespace NS_SLUA {
@@ -43,7 +44,7 @@ namespace NS_SLUA {
 #if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION>0
             UScriptStruct* ustruct = FindObject<UScriptStruct>((UPackage*)-1, UTF8_TO_TCHAR(tn+1));
 #else
-            UScriptStruct* ustruct = FindObject<UScriptStruct>(ANY_PACKAGE, UTF8_TO_TCHAR(tn+1));
+            UScriptStruct* ustruct = FindFirstObjectSafe<UScriptStruct>(UTF8_TO_TCHAR(tn + 1));
 #endif
             if (ustruct) {
                 if(out) *out = ustruct;

@@ -73,6 +73,9 @@ namespace NS_SLUA {
 #elif ((ENGINE_MAJOR_VERSION==5) && (ENGINE_MINOR_VERSION==6))
     // Use 5.5 implementation as fallback for UE 5.6
     #include "LuaWrapper5.5.inc"
+#elif ((ENGINE_MAJOR_VERSION==5) && (ENGINE_MINOR_VERSION==7))
+    // Use 5.5 implementation as fallback for UE 5.7
+#include "LuaWrapper5.5.inc"
 #endif
 
     static inline FSoftObjectPtr* __newFSoftObjectPtr() {

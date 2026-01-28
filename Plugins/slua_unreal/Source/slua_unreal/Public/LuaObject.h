@@ -279,7 +279,7 @@ namespace NS_SLUA {
                     static UObject* AnyPackage = (UObject*)-1;
 #endif
 #else
-                    static UPackage* AnyPackage = ANY_PACKAGE;
+                    static UPackage* AnyPackage = nullptr;
 #endif
                     T* ret;
                     UObject* obj = FindObject<UObject>(AnyPackage, *path);

@@ -38,6 +38,8 @@ namespace NS_SLUA {
     #include "LuaWrapper5.5Head.inc"
 #elif (ENGINE_MINOR_VERSION==6)
     #include "LuaWrapper5.5Head.inc"
+#elif (ENGINE_MINOR_VERSION==7)
+    #include "LuaWrapper5.5Head.inc"
 #endif
 #endif
     DefTypeName(FSoftObjectPtr);
