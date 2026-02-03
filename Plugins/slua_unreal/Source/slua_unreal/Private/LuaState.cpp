@@ -202,31 +202,31 @@ namespace NS_SLUA {
                 }
             }
 
-#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION>0
+#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION>0
             static UPackage* AnyPackage = (UPackage*)-1;
 #else
             static UPackage* AnyPackage = nullptr;
 #endif
             FString path = UTF8_TO_TCHAR(name);
-            if (!FindObject<UObject>(AnyPackage, *path)) {
+            if (!FindObject<UObject>(nullptr, *path)) {
                 // Try to load object if not found!
                 LoadObject<UObject>(NULL, *path);
             }
 
-            UClass* uclass = FindObject<UClass>(AnyPackage, *path);
+            UClass* uclass = FindObject<UClass>(nullptr, *path);
             if (uclass) {
                 LuaObject::pushClass(L, uclass);
                 state->cacheImportedMap.Add(name, ImportedObjectCache {uclass, ImportedClass});
                 return 1;
             }
-            UScriptStruct* ustruct = FindObject<UScriptStruct>(AnyPackage, *path);
+            UScriptStruct* ustruct = FindObject<UScriptStruct>(nullptr, *path);
             if (ustruct) {
                 LuaObject::pushStruct(L, ustruct);
                 state->cacheImportedMap.Add(name, ImportedObjectCache {ustruct, ImportedStruct});
                 return 1;
             }
 
-            UEnum* uenum = FindObject<UEnum>(AnyPackage, *path);
+            UEnum* uenum = FindObject<UEnum>(nullptr, *path);
             if (uenum) {
                 LuaObject::pushEnum(L, uenum);
                 state->cacheImportedMap.Add(name, ImportedObjectCache{ uenum, ImportedEnum });

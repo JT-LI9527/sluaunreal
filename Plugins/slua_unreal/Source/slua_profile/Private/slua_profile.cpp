@@ -75,8 +75,10 @@ void Fslua_profileModule::StartupModule()
             .SetDisplayName(LOCTEXT("Flua_wrapperTabTitle", "slua Profiler"))
             .SetMenuType(ETabSpawnerMenuType::Hidden);
         TickDelegate = FTickerDelegate::CreateRaw(this, &Fslua_profileModule::Tick);
-#if ENGINE_MAJOR_VERSION==6
+#if ENGINE_MAJOR_VERSION==5
         TickDelegateHandle = FTSTicker::GetCoreTicker().AddTicker(TickDelegate);
+#else
+        TickDelegateHandle = FTicker::GetCoreTicker().AddTicker(TickDelegate);
 #endif
     }
 
@@ -150,7 +152,7 @@ TSharedRef<class SDockTab> Fslua_profileModule::OnSpawnPluginTab(const FSpawnTab
 #if WITH_EDITOR
 Flua_profileCommands::Flua_profileCommands()
     : TCommands<Flua_profileCommands>(slua_profileTabName,
-#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION>0
+#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION>0
         NSLOCTEXT("Contexts", "slua_profile", "slua_profile Plugin"), NAME_None, FAppStyle::GetAppStyleSetName())
 #else
         NSLOCTEXT("Contexts", "slua_profile", "slua_profile Plugin"), NAME_None, FEditorStyle::GetStyleSetName())

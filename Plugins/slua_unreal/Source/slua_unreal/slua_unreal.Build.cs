@@ -82,8 +82,6 @@ public class slua_unreal : ModuleRules
         PublicDependencyModuleNames.AddRange(
             new string[]
             {
-                "Core",
-                "CoreUObject"
                 // ... add other public dependencies that you statically link with here ...
             }
             );
@@ -108,6 +106,13 @@ public class slua_unreal : ModuleRules
                 // ... add private dependencies that you statically link with here ...
             }
             );
+
+        PrivateIncludePaths.AddRange(
+            new string[] {
+                "Runtime/CoreUObject/Private",
+                "Runtime/Engine/Private",
+            }
+        );
 
 #if UE_4_21_OR_LATER
         PublicDefinitions.Add("ENABLE_PROFILER");

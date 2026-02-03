@@ -219,14 +219,6 @@ namespace NS_SLUA {
         }
     };
 
-    // Generic fallback for non-UObject types to avoid missing symbol at link time
-    template<typename T>
-    struct TypeName<T, false> {
-        static SimpleString value() {
-            return SimpleString("Unknown");
-        }
-    };
-
 #define DefTypeName(T) \
     template<> \
     struct TypeName<T, false> { \
@@ -242,7 +234,6 @@ namespace NS_SLUA {
             return SimpleString(#TN);\
         }\
     };\
-
 
     DefTypeName(void);
     DefTypeName(int32);
@@ -267,39 +258,7 @@ namespace NS_SLUA {
     DefTypeName(FSlateColor);
     DefTypeName(FAnchors);
     DefTypeName(FActorComponentTickFunction);
-    // UE5 数学类型别名，补齐模板特化，避免 LNK2019
-    DefTypeName(FRotator);
-    DefTypeName(FVector);
-    DefTypeName(FQuat);
-    DefTypeName(FTransform);
-
-    // Common UE types referenced in logs
-    DefTypeName(FLinearColor);
-    DefTypeName(FColor);
-    DefTypeName(FGuid);
-    DefTypeName(FFallbackStruct);
-    DefTypeName(FRandomStream);
-    DefTypeName(FTwoVectors);
-    DefTypeName(FFloatRangeBound);
-    DefTypeName(FFloatRange);
-    DefTypeName(FDoubleRangeBound);
-    DefTypeName(FDoubleRange);
-    DefTypeName(FInt32RangeBound);
-    DefTypeName(FInt32Range);
-    DefTypeName(FFloatInterval);
-    DefTypeName(FDoubleInterval);
-    DefTypeName(FInt32Interval);
-    DefTypeName(FFrameNumber);
-    DefTypeName(FFrameTime);
-    DefTypeName(FFrameRate);
-    DefTypeName(FSoftObjectPath);
-    DefTypeName(FSoftClassPath);
-    DefTypeName(FPrimaryAssetType);
-    DefTypeName(FPrimaryAssetId);
-    DefTypeName(FDateTime);
-    DefTypeName(FTopLevelAssetPath);
-    DefTypeName(FInterpCurvePointFloat);
-
+    
     template<typename T,ESPMode mode>
     struct TypeName<TSharedPtr<T, mode>, false> {
         static SimpleString value() {

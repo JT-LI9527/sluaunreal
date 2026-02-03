@@ -96,7 +96,7 @@ namespace NS_SLUA {
     struct SLUA_UNREAL_API LuaStruct : public FGCObject {
         uint8* buf;
         uint32 size;
-#if (ENGINE_MINOR_VERSION>=4) && (ENGINE_MAJOR_VERSION==6)
+#if (ENGINE_MINOR_VERSION>=4) && (ENGINE_MAJOR_VERSION==5)
         TObjectPtr<UScriptStruct> uss;
 #else
         UScriptStruct* uss;
@@ -115,7 +115,7 @@ namespace NS_SLUA {
 
         inline UScriptStruct* getUScriptStruct() const
         {
-#if (ENGINE_MINOR_VERSION>=4) && (ENGINE_MAJOR_VERSION==6)
+#if (ENGINE_MINOR_VERSION>=4) && (ENGINE_MAJOR_VERSION==5)
             return uss.Get();
 #else
             return uss;
@@ -272,7 +272,7 @@ namespace NS_SLUA {
                 }
                 else if (t == LUA_TSTRING) { // SLUA_CPPINST is saved as PathName
                     FString path(UTF8_TO_TCHAR(lua_tostring(L, -1)));
-#if ENGINE_MAJOR_VERSION==6 && ENGINE_MINOR_VERSION>0
+#if ENGINE_MAJOR_VERSION==5 && ENGINE_MINOR_VERSION>0
 #if ENGINE_MINOR_VERSION <= 4
                     static UPackage* AnyPackage = (UPackage*)-1;
 #else
@@ -282,7 +282,7 @@ namespace NS_SLUA {
                     static UPackage* AnyPackage = nullptr;
 #endif
                     T* ret;
-                    UObject* obj = FindObject<UObject>(AnyPackage, *path);
+                    UObject* obj = FindObject<UObject>(nullptr, *path);
                     if (obj) {
                         ret = Cast<T>(obj);
                     }

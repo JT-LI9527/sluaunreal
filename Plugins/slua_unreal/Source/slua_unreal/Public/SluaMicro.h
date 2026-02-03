@@ -80,7 +80,7 @@ namespace NS_SLUA
 #endif
     }
 
-#if ENGINE_MAJOR_VERSION==6
+#if ENGINE_MAJOR_VERSION==5
     FORCEINLINE int32 getPropertyAlignment(FProperty* prop)
     {
         return prop->GetMinAlignment();

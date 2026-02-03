@@ -20,7 +20,6 @@
 #include "LuaMap.h"
 #include "LuaSet.h"
 #include "LuaObject.h"
-#include "Math/MathFwd.h"
 
 namespace NS_SLUA {
 

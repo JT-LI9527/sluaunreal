@@ -14,7 +14,6 @@
 #include "LuaObject.h"
 #include "LuaCppBinding.h"
 #include "Blueprint/WidgetTree.h"
-#include "Math/MathFwd.h"
 
 namespace NS_SLUA {
 

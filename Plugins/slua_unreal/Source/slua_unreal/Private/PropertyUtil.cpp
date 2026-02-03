@@ -15,7 +15,7 @@
 #include "UObject/UObjectGlobals.h"
 #include "UObject/StrongObjectPtr.h"
 #include "UObject/TextProperty.h"
-#if ENGINE_MAJOR_VERSION==6
+#if ENGINE_MAJOR_VERSION==5
 #include "UObject/UnrealTypePrivate.h"
 #if ENGINE_MINOR_VERSION>=5
 #include "UObject/EnumProperty.h"
